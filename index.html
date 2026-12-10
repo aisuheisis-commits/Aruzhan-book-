@@ -10,60 +10,48 @@
 body{font-family:'Nunito',sans-serif;background:radial-gradient(circle at top,#fff5f8,#ffd6e7 55%,#ffb8d4);color:#593344;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
 .sakura{position:fixed;top:-10%;pointer-events:none;z-index:1;animation:fall linear infinite;opacity:.8;font-size:18px}
 @keyframes fall{100%{transform:translateY(115vh) rotate(360deg)}}
-.snd{position:fixed;top:14px;right:14px;z-index:50;background:rgba(255,255,255,.9);border:2px solid #ff85b3;border-radius:50px;padding:6px 12px;font-size:12px;font-weight:800;color:#d6336c;cursor:pointer}
 .wrap{width:100%;max-width:380px;perspective:1400px;z-index:10}
-.cover{background:linear-gradient(145deg,#ff85b3,#ff5c97);border-radius:14px 28px 28px 14px;padding:28px 22px;text-align:center;color:#fff;box-shadow:-8px 0 0 #d93873,0 18px 40px rgba(217,56,115,.35),inset 0 0 0 3px rgba(255,255,255,.45);border-left:12px solid #e0437e;transition:.6s;transform-origin:left}
+.cover{background:linear-gradient(145deg,#ff85b3,#ff5c97);border-radius:14px 28px 28px 14px;padding:28px 22px;text-align:center;color:#fff;box-shadow:-8px 0 0 #d93873,0 18px 40px rgba(217,56,115,.35),inset 0 0 0 3px rgba(255,255,255,.45);border-left:12px solid #e0437e;transition:.65s cubic-bezier(.4,0,.2,1);transform-origin:left}
 .cover.off{transform:rotateY(-110deg);opacity:0;pointer-events:none;position:absolute}
-.badge{display:inline-block;background:rgba(255,255,255,.25);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:8px}
-.cat-box{cursor:pointer;display:inline-block;transition:.2s}
+.badge{display:inline-block;background:rgba(255,255,255,.25);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:10px}
+.cat-box{cursor:pointer;display:inline-block;transition:transform .2s}
 .cat-box:active{transform:scale(1.1)}
 .eye{transform-origin:center;animation:blink 4s infinite}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 .meow{height:20px;font-size:13px;font-weight:800;color:#fff0f6;margin-bottom:4px}
 .c-title{font-family:'Marck Script',cursive;font-size:42px;margin-bottom:8px;text-shadow:0 3px 10px rgba(180,20,80,.3)}
-.c-sub{font-size:14px;opacity:.95;margin-bottom:20px;line-height:1.4}
-.btn-open{background:#fff;color:#e0437e;border:none;padding:13px 28px;font-size:15px;font-weight:900;border-radius:50px;cursor:pointer;box-shadow:0 8px 20px rgba(160,20,70,.25)}
-.book{display:none;background:#fffafc;border-radius:26px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.18);border:3px solid #ffc2da;transition:.4s;animation:pop .5s ease}
+.c-sub{font-size:14px;opacity:.95;margin-bottom:20px;line-height:1.45}
+.btn-open{background:#fff;color:#e0437e;border:none;padding:13px 28px;font-size:15px;font-weight:900;border-radius:50px;cursor:pointer;box-shadow:0 8px 20px rgba(160,20,70,.25);transition:transform .15s}
+.btn-open:active{transform:scale(.95)}
+.book{display:none;background:#fffafc;border-radius:26px;padding:20px 18px;box-shadow:0 18px 40px rgba(235,110,155,.3),inset 0 0 0 3px #fff;border:2px solid #ffc2da;animation:pop .5s ease}
 @keyframes pop{0%{transform:scale(.88);opacity:0}100%{transform:scale(1);opacity:1}}
-.book.b-manga{background:#fff;border-color:#111;border-radius:12px;box-shadow:8px 8px 0 #111}
-.book.b-game{background:#1b263b;border-color:#4cc9f0;border-radius:16px}
-.book.b-cyber{background:#0d0221;border-color:#ff2a85;box-shadow:0 0 25px rgba(255,42,133,.5)}
-.book.b-polaroid{background:#fdf8f5;border-color:#e6ccb2}
-.head{display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px;font-weight:900}
-.page{min-height:345px;border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;animation:flip .35s ease}
-@keyframes flip{from{opacity:0;transform:rotateY(15deg) scale(.97)}to{opacity:1;transform:none}}
-.s-anime{background:linear-gradient(#fff0f6,#ffdce8);border:2px dashed #ff85b3;text-align:center;color:#5c3746}
-.s-anime .ttl{font-size:21px;font-weight:900;color:#d6336c;margin-bottom:6px}
-.s-manga{background:radial-gradient(#d8d8d8 1.2px,#fff 1.2px);background-size:9px 9px;border:3px solid #111;color:#111;border-radius:8px}
-.s-manga .ttl{background:#111;color:#fff;display:inline-block;padding:4px 10px;font-weight:900;font-size:17px;transform:rotate(-2deg);margin-bottom:8px}
-.m-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.m-tag{background:#fff;border:2px solid #111;box-shadow:3px 3px 0 #111;padding:4px 8px;font-size:12px;font-weight:900}
-.s-game{background:#0f380f;border:4px solid #8bac0f;color:#9bbc0f;font-family:'Press Start 2P',monospace;border-radius:8px;line-height:1.6}
-.s-game .ttl{font-size:13px;color:#fff;margin-bottom:10px}
-.s-game .txt{font-size:10px}
-.hp{background:#306230;padding:8px;border:2px solid #9bbc0f;font-size:10px;margin-top:10px}
-.s-cyber{background:linear-gradient(135deg,#120924,#240b36);border:2px solid #00f5d4;color:#e0fbfc}
-.s-cyber .ttl{color:#00f5d4;text-shadow:0 0 8px #00f5d4;font-size:19px;font-weight:900;margin-bottom:6px}
-.term{background:rgba(0,0,0,.7);border:1px solid #ff2a85;border-radius:10px;padding:10px;font-family:monospace;font-size:12px;color:#ff70a6;line-height:1.5;margin-top:8px}
-.s-polaroid{background:#fff;border:1px solid #e5e5e5;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:14px 14px 20px;border-radius:6px;text-align:center;color:#4a3f35}
-.photo{background:linear-gradient(135deg,#ffccd5,#ffe5ec);height:165px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:52px;margin-bottom:12px}
-.hand{font-family:'Marck Script',cursive;font-size:28px;color:#d6336c;margin-bottom:4px}
-.magic{margin-top:10px;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:#fff;border:none;padding:10px 18px;border-radius:50px;font-size:13px;font-weight:800;cursor:pointer}
-.txt{font-size:14px;line-height:1.45}
+.head{display:flex;justify-content:space-between;margin-bottom:12px;font-size:12px;font-weight:800;color:#ff6b9d}
+.page{min-height:335px;border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;animation:fade .3s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.t1{background:linear-gradient(#fff0f6,#ffe3ee);border:2px dashed #ff9ec2;text-align:center}
+.t2{background:linear-gradient(135deg,#fff5f7,#ffdce8);border:2px solid #ffb3cf}
+.t3{background:linear-gradient(#fdf2ff,#f5d6ff);border:2px solid #e0aaff}
+.t4{background:radial-gradient(circle at top,#fff9fc,#ffd1e3);border:2px solid #ff85b3;text-align:center}
+.p-title{font-size:20px;font-weight:900;color:#d6336c;margin-bottom:8px}
+.p-text{font-size:14.5px;line-height:1.5;color:#5c3746}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:#fff;color:#d6336c;padding:6px 11px;border-radius:14px;font-size:12px;font-weight:800;box-shadow:0 3px 8px rgba(214,51,108,.12)}
+.term{background:rgba(255,255,255,.9);border-radius:12px;padding:11px;margin-top:10px;font-family:monospace;font-size:12px;color:#9d4edd;border-left:4px solid #c77dff;line-height:1.5}
+.magic{margin-top:12px;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:#fff;border:none;padding:12px 20px;border-radius:50px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 5px 15px rgba(255,117,140,.35)}
+.magic:active{transform:scale(.95)}
 .nav{display:flex;gap:10px;margin-top:14px}
-.n-btn{color:#fff;border:none;padding:11px;border-radius:50px;font-size:14px;font-weight:800;cursor:pointer;flex:1;transition:.3s}
-.n-btn:disabled{opacity:.35}
+.n-btn{background:#ff7aa8;color:#fff;border:none;padding:11px;border-radius:50px;font-size:14px;font-weight:800;cursor:pointer;flex:1}
+.n-btn:disabled{background:#ffe0ec;color:#c28ca0}
 .emo{position:fixed;pointer-events:none;font-size:22px;animation:up 2.2s ease-out forwards;z-index:100}
 @keyframes up{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-140px) scale(1.4);opacity:0}}
 </style>
 </head>
 <body>
-<button class="snd" id="sb" onclick="toggleAudio()">🎵 Billie Jean: OFF</button>
 <div class="wrap">
   <div class="cover" id="cov">
-    <div class="badge">5 WORLDS + MJ GROOVE ✨</div><br>
+    <div class="badge">SPECIAL EDITION • ANIME STYLE</div><br>
     <div class="cat-box" onclick="pet()">
-      <svg width="100" height="88" viewBox="0 0 120 110">
+      <svg width="105" height="92" viewBox="0 0 120 110">
         <polygon points="25,45 18,12 50,30" fill="#fff5f8" stroke="#ffd1e3" stroke-width="3"/>
         <polygon points="95,45 102,12 70,30" fill="#fff5f8" stroke="#ffd1e3" stroke-width="3"/>
         <polygon points="27,40 23,20 43,31" fill="#ffb3cf"/><polygon points="93,40 97,20 77,31" fill="#ffb3cf"/>
@@ -80,12 +68,12 @@ body{font-family:'Nunito',sans-serif;background:radial-gradient(circle at top,#f
     </div>
     <div class="meow" id="mw">Нажми на котика 🐾</div>
     <div class="c-title">История об Ару</div>
-    <div class="c-sub">5 страниц — 5 совершенно разных вселенных о тебе 🌸</div>
-    <button class="btn-open" onclick="start()">Открыть книгу 📖🎶</button>
+    <div class="c-sub">Маленькая розовая книга с котятами о том, какой удивительный ты человек ✨</div>
+    <button class="btn-open" onclick="start()">Открыть книгу 📖🌸</button>
   </div>
 
   <div class="book" id="bk">
-    <div class="head" id="hd"><span id="ch"></span><span id="pg"></span></div>
+    <div class="head"><span id="ch"></span><span id="pg"></span></div>
     <div id="slot"></div>
     <div class="nav">
       <button class="n-btn" id="prev" onclick="go(-1)">← Назад</button>
@@ -95,16 +83,34 @@ body{font-family:'Nunito',sans-serif;background:radial-gradient(circle at top,#f
 </div>
 
 <script>
-var pages=[
-  {c:"I • ANIME WORLD",t:"s-anime",b:"",btn:"#ff7aa8",hc:"#ff6b9d",h:'<div style="font-size:48px">🌸🐱✨</div><div><div class="ttl">Глава 1. Нежность</div><div class="txt">В мире аниме ты — главная героиня, рядом с которой всегда цветёт сакура и становится уютно на душе.</div></div><div>🌷 Свайпай влево 🌷</div>'},
-  {c:"II • MANGA PANEL",t:"s-manga",b:"b-manga",btn:"#111",hc:"#111",h:'<div><div class="ttl">БАМ! СУПЕРСИЛЫ АРУ!</div><div class="txt">Даже в чёрно-белой манге твоя харизма бьёт через край:</div><div class="m-tags"><span class="m-tag">⚡ 100% Энергия</span><span class="m-tag">🐱 Любовь к котикам</span><span class="m-tag">💥 Улыбка-ураган</span><span class="m-tag">✨ Главный краш</span></div></div><div style="text-align:right;font-weight:900;font-size:18px">«ТОП-1!» 💬</div>'},
-  {c:"III • 8-BIT QUEST",t:"s-game",b:"b-game",btn:"#4cc9f0",hc:"#4cc9f0",h:'<div><div class="ttl">PLAYER: ARU_CHAN</div><div class="txt">Найден редчайший персонаж уровня LEGENDARY!</div><div class="hp">HP: ❤️❤️❤️❤️❤️<br>LUCK: 9999+<br>SKILL: ОЧАРОВАНИЕ</div></div><div style="text-align:center;font-size:11px">★ PRESS NEXT ★</div>'},
-  {c:"IV • CYBERPUNK 2099",t:"s-cyber",b:"b-cyber",btn:"#ff2a85",hc:"#00f5d4",h:'<div><div class="ttl">[ СКАНЕР ЛИЧНОСТИ ]</div><div class="txt">Взлом матрицы завершён. Обнаружен идеальный вайб:</div><div class="term">> USER: ARU_2026<br>> CUTENESS: OVERFLOW<br>> HEART: PURE_GOLD 💜<br>> STATUS: НЕПОВТОРИМА ✨</div></div><div style="text-align:center;font-size:22px">👾⚡🛸</div>'},
-  {c:"V • MEMORY POLAROID",t:"s-polaroid",b:"b-polaroid",btn:"#e07a5f",hc:"#9c6644",h:'<div class="photo"><span>🐱💝🌸</span><span style="font-size:11px;color:#b56576;margin-top:6px">10.12.2026 • BEST MOMENT</span></div><div><div class="hand">Ты — настоящее чудо, Ару!</div><div class="txt" style="font-size:13px">Пусть каждый твой день будет таким же тёплым и ярким.</div><button class="magic" onclick="boom(event)">Салют для Ару ✨</button></div>'}
+const pages=[
+  {c:"ГЛАВА I • СВЕТ И ВАЙБ",t:"t1",h:`<div style="font-size:48px">🌸🐱✨</div><div><div class="p-title">Самая тёплая глава</div><div class="p-text">Эта маленькая книга создана просто чтобы напомнить: твоя улыбка делает мир вокруг ярче и уютнее!</div></div><div>🌷 Свайпай или жми «Дальше» 🌷</div>`},
+  {c:"ГЛАВА II • СУПЕРСИЛЫ",t:"t2",h:`<div><div class="p-title">Из чего состоит Ару?</div><div class="p-text">Собрали главные факты в одном месте:</div><div class="tags"><span class="tag">✨ Невероятный вайб</span><span class="tag">🐱 Любовь к котикам</span><span class="tag">💖 Доброе сердце</span><span class="tag">🌸 Эстетика 100%</span><span class="tag">☀️ Лучик света</span></div></div><div style="text-align:right;font-size:24px">🐾</div>`},
+  {c:"ГЛАВА III • СИСТЕМА",t:"t3",h:`<div><div class="p-title">Проверка статуса</div><div class="p-text">Запускаем сканирование очарования...</div><div class="term">> user: Aru_chan<br>> cuteness: OVERFLOW (9999%)<br>> mood: NEEDS_HUGS & TEA<br>> status: ABSOLUTE_BEST ✨</div></div><div style="text-align:center;font-size:24px">💜👾💜</div>`},
+  {c:"ГЛАВА IV • ФИНАЛ",t:"t4",h:`<div style="font-size:44px">🎀💝🐱</div><div><div class="p-title">Ты — чудо, Ару!</div><div class="p-text">Пусть каждый твой день будет наполнен радостью, вкусняшками и поводом для улыбки.</div><button class="magic" onclick="boom(event)">Нажми для магии ✨</button></div><div>🌸</div>`}
 ];
-var i=0,sx=0,ac=null,tm=null,step=0;
-var bass=[92.5,69.3,82.4,92.5,82.4,69.3,61.7,69.3];
-
-function playGroove(){
-  if(tm)return;
-  
+let i=0,sx=0;
+for(let k=0;k<15;k++){let s=document.createElement('div');s.className='sakura';s.innerText=k%3?'🌸':'✨';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(4+Math.random()*5)+'s';s.style.animationDelay=Math.random()*5+'s';document.body.appendChild(s)}
+function pet(){navigator.vibrate?.(30);mw.innerText=['Мур-мур! 💖','Ару самая лучшая! 🌸','Мяу! ✨','Обнимашки! 🐾'][Math.floor(Math.random()*4)]}
+function start(){navigator.vibrate?.(40);cov.classList.add('off');setTimeout(()=>{bk.style.display='block';render()},300)}
+function go(d){if(i+d>=0&&i+d<pages.length){i+=d;render()}}
+function render(){
+  let p=pages[i];ch.innerText=p.c;pg.innerText=(i+1)+' / '+pages.length;
+  slot.innerHTML=`<div class="page ${p.t}">${p.h}</div>`;
+  prev.disabled=i===0;next.disabled=i===pages.length-1;
+}
+bk.addEventListener('touchstart',e=>sx=e.touches[0].clientX);
+bk.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)go(dx<0?1:-1)});
+function boom(e){
+  navigator.vibrate?.([30,40,30]);
+  for(let k=0;k<12;k++){
+    let el=document.createElement('div');el.className='emo';
+    el.innerText=['💖','🌸','🐱','✨','🎀'][k%5];
+    el.style.left=(e.clientX+(Math.random()*140-70))+'px';
+    el.style.top=(e.clientY-10)+'px';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),2200);
+  }
+}
+</script>
+</body>
+</html>
