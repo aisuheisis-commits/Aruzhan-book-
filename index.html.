@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Книга об Ару 🌸🐱</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(circle at top, #fff5f8 0%, #ffd6e7 55%, #ffb8d4 100%);
+    color: #593344;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .sakura {
+    position: fixed;
+    top: -10%;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+    opacity: 0.75;
+    font-size: 18px;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(115vh) rotate(360deg); }
+  }
+
+  .book-wrapper {
+    width: 100%;
+    max-width: 390px;
+    perspective: 1400px;
+    z-index: 10;
+  }
+
+  .book-cover {
+    background: linear-gradient(145deg, #ff85b3 0%, #ff5c97 100%);
+    border-radius: 14px 28px 28px 14px;
+    padding: 32px 24px;
+    text-align: center;
+    color: white;
+    box-shadow: 
+      -8px 0 0 #d93873,
+      0 18px 40px rgba(217, 56, 115, 0.35),
+      inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+    border-left: 12px solid #e0437e;
+    position: relative;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+    transform-origin: left center;
+  }
+
+  .book-cover.opened {
+    transform: rotateY(-110deg);
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .cover-title {
+    font-family: 'Marck Script', cursive;
+    font-size: 40px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    text-shadow: 0 3px 10px rgba(180, 20, 80, 0.3);
+  }
+
+  .cover-sub {
+    font-size: 14px;
+    opacity: 0.95;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  .open-btn {
+    background: #ffffff;
+    color: #e0437e;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(160, 20, 70, 0.25);
+    transition: transform 0.2s;
+  }
+
+  .open-btn:active {
+    transform: scale(0.95);
+  }
+
+  .open-book {
+    display: none;
+    background: #fffafc;
+    border-radius: 26px;
+    padding: 22px 20px;
+    box-shadow: 
+      0 18px 40px rgba(235, 110, 155, 0.3),
+      inset 0 0 0 3px #ffffff;
+    border: 2px solid #ffc2da;
+    animation: popIn 0.6s ease forwards;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.88); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ff6b9d;
+  }
+
+  .page-content {
+    min-height: 360px;
+    border-radius: 20px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.35s ease;
+  }
+
+  .theme-1 {
+    background: linear-gradient(180deg, #fff0f6 0%, #ffe3ee 100%);
+    border: 2px dashed #ff9ec2;
+    text-align: center;
+  }
+
+  .theme-2 {
+    background: linear-gradient(135deg, #fff5f7 0%, #ffdce8 100%);
+    border: 2px solid #ffb3cf;
+    text-align: left;
+  }
+
+  .theme-3 {
+    background: linear-gradient(180deg, #fdf2ff 0%, #f5d6ff 100%);
+    border: 2px solid #e0aaff;
+    text-align: left;
+  }
+
+  .theme-4 {
+    background: radial-gradient(circle at top, #fff9fc 0%, #ffd1e3 100%);
+    border: 2px solid #ff85b3;
+    text-align: center;
+  }
+
+  .art-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px 0 10px;
+  }
+
+  .p-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: #d6336c;
+    margin-bottom: 8px;
+  }
+
+  .p-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #5c3746;
+  }
+
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag-pill {
+    background: #ffffff;
+    color: #d6336c;
+    padding: 5px 11px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(214, 51, 108, 0.12);
+  }
+
+  .anime-terminal {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 12.5px;
+    color: #9d4edd;
+    border-left: 4px solid #c77dff;
+  }
+
+  .magic-btn {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 117, 140, 0.35);
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    background: #ff7aa8;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    flex: 1;
+    transition: transform 0.15s, background 0.2s;
+  }
+
+  .nav-btn:disabled {
+    background: #ffe0ec;
+    color: #c28ca0;
+    cursor: default;
+  }
+
+  .nav-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .floating-emoji {
+    position: fixed;
+    pointer-events: none;
+    font-size: 22px;
+    animation: floatUp 2.5s ease-out forwards;
+    z-index: 100;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-130px) scale(1.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="book-wrapper">
+
+  <div class="book-cover" id="cover">
+    <div class="cover-badge">SPECIAL EDITION • ANIME STYLE</div>
+    <div style="margin: 10px 0;">
+      <svg width="110" height="100" viewBox="0 0 120 110">
+        <polygon points="25,45 18,12 50,30" fill="#fff5f8" stroke="#ffd1e3" stroke-width="3"/>
+        <polygon points="95,45 102,12 70,30" fill="#fff5f8" stroke="#ffd1e3" stroke-width="3"/>
+        <polygon points="27,40 23,20 43,31" fill="#ffb3cf"/>
+        <polygon points="93,40 97,20 77,31" fill="#ffb3cf"/>
+        <ellipse cx="60" cy="62" rx="42" ry="34" fill="#ffffff"/>
+        <ellipse cx="44" cy="60" rx="6" ry="8" fill="#4a2535"/>
+        <circle cx="42" cy="57" r="2.5" fill="#ffffff"/>
+        <ellipse cx="76" cy="60" rx="6" ry="8" fill="#4a2535"/>
+        <circle cx="74" cy="57" r="2.5" fill="#ffffff"/>
+        <ellipse cx="33" cy="69" rx="6" ry="3.5" fill="#ff9ec2" opacity="0.7"/>
+        <ellipse cx="87" cy="69" rx="6" ry="3.5" fill="#ff9ec2" opacity="0.7"/>
+        <polygon points="57,67 63,67 60,71" fill="#ff7aa8"/>
+        <path d="M53,73 Q56.5,77 60,73 Q63.5,77 67,73" fill="none" stroke="#593344" stroke-width="2" stroke-linecap="round"/>
+        <polygon points="60,25 46,17 48,31" fill="#ff4d8d"/>
+        <polygon points="60,25 74,17 72,31" fill="#ff4d8d"/>
+        <circle cx="60" cy="25" r="4" fill="#ffe0ec"/>
+      </svg>
+    </div>
+    <div class="cover-title">История об Ару</div>
+    <div class="cover-sub">Маленькая розовая книга с котятами о том, какой удивительный ты человек ✨</div>
+    <button class="open-btn" onclick="openBook()">Открыть книгу 📖🌸</button>
+  </div>
+
+  <div class="open-book" id="openBook">
+    <div class="page-header">
+      <span id="chapterLabel">ГЛАВА I • ВВЕДЕНИЕ</span>
+      <span id="pageCounter">Страница 1 из 4</span>
+    </div>
+
+    <div class="page-content theme-1" id="pageBox"></div>
+
+    <div class="nav-bar">
+      <button class="nav-btn" id="prevBtn" onclick="turnPage(-1)" disabled>← Назад</button>
+      <button class="nav-btn" id="nextBtn" onclick="turnPage(1)">Листать дальше →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function createSakura() {
+    const el = document.createElement('div');
+    el.className = 'sakura';
+    el.textContent = ['🌸', '💮', '✨', '🐾'][Math.floor(Math.random() * 4)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (5 + Math.random() * 5) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+  }
+  setInterval(createSakura, 700);
+
+  const pages = [
+    {
+      label: "ГЛАВА I • СВЕТ И ВАЙБ",
+      theme: "theme-1",
+      html: `
+        <div class="art-box">
+          <svg width="110" height="95" viewBox="0 0 110 100">
+            <ellipse cx="55" cy="42" rx="28" ry="23" fill="#ffffff"/>
+            <polygon points="33,28 28,8 46,21" fill="#ffffff"/>
+            <polygon points="77,28 82,8 64,21" fill="#ffffff"/>
+            <polygon points="35,25 32,13 43,21" fill="#ffb3cf"/>
+            <polygon points="75,25 78,13 67,21" fill="#ffb3cf"/>
+            <path d="M40,42 Q44,37 48,42" fill="none" stroke="#593344" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M62,42 Q66,37 70,42" fill="none" stroke="#593344" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="36" cy="48" rx="5" ry="3" fill="#ff9ec2"/>
+            <ellipse cx="74" cy="48" rx="5" ry="3" fill="#ff9ec2"/>
+            <path d="M51,48 Q55,52 59,48" fill="none" stroke="#593344" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22,55 L88,55 L80,88 Q55,95 30,88 Z" fill="#ff85b3"/>
+            <path d="M86,62 Q98,62 98,72 Q98,82 83,82" fill="none" stroke="#ff85b3" stroke-width="5"/>
+            <text x="46" y="77" font-size="18">💖</text>
+          </svg>
+        </div>
+        <div>
